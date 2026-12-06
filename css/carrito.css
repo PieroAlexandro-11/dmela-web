@@ -1,0 +1,128 @@
+.rounded-circle {
+    width: 32px;
+    height: 32px;
+    background-color: #BF8484;
+    color: #F2F2F2;
+    border: 2px solid #F2F2F2;
+    font-size: 0.95rem;
+}
+
+.container {
+    @media (min-width: 992px) {
+        .flecha-fuera-izq {
+            left: -55px !important;
+        }
+
+        .flecha-fuera-der {
+            right: -55px !important;
+        }
+    }
+
+    @media (max-width: 991px) {
+        .flecha-fuera-izq {
+            left: -5px !important;
+        }
+
+        .flecha-fuera-der {
+            right: -5px !important;
+        }
+    }
+}
+
+@keyframes reboteAlerta {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.35) rotate(-10deg); color: #BF8484; }
+    50%  { transform: scale(0.9) rotate(10deg); }
+    70%  { transform: scale(1.15) rotate(-5deg); }
+    100% { transform: scale(1); }
+}
+
+.animar-rebote {
+    animation: reboteAlerta 0.45s ease-in-out;
+}
+
+@keyframes entradaSuave {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tarjeta-animada {
+    animation: entradaSuave 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tarjeta-saliendo {
+    opacity: 0 !important;
+    transform: scale(0.85) translateX(40px) !important;
+    transition: all 0.28s ease-in !important;
+}
+
+@keyframes flotarIdle {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+.icono-respirando {
+    animation: flotarIdle 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+.logo-pasos {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+}
+.logo-pasos:hover {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+}
+
+.paso-animado {
+    opacity: 0;
+    animation: fadeSlideUp 0.6s ease forwards;
+}
+
+.linea-progreso {
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: drawLine 0.6s ease forwards;
+}
+
+.paso-1  { animation-delay: 0.1s; }
+.linea-1 { animation-delay: 0.3s; }
+.paso-2  { animation-delay: 0.5s; }
+.linea-2 { animation-delay: 0.7s; }
+.paso-3  { animation-delay: 0.9s; }
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawLine {
+    from { opacity: 0; transform: scaleX(0); }
+    to   { opacity: 0.6; transform: scaleX(1); } 
+}
+
+.circulo-activo {
+    box-shadow: 0 0 0 0 rgba(242, 242, 242, 0.6);
+    animation: latidoPaso 2s infinite;
+}
+
+@keyframes latidoPaso {
+    0%   { box-shadow: 0 0 0 0 rgba(242, 242, 242, 0.6); }
+    70%  { box-shadow: 0 0 0 10px rgba(242, 242, 242, 0); } /* Expande y desaparece */
+    100% { box-shadow: 0 0 0 0 rgba(242, 242, 242, 0); }
+}
+
+.nav-pasos .opacity-75 {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.nav-pasos .opacity-75:hover {
+    opacity: 1 !important;
+    transform: translateY(-2px);
+}
